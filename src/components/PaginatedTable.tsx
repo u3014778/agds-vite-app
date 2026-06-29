@@ -12,6 +12,7 @@ type PaginatedTableProps = {
   itemRangeText: string
   itemsPerPage: number
   itemsPerPageOptions: number[]
+  minWidth?: string
   onItemsPerPageChange: (itemsPerPage: number) => void
   onPageChange: (pageNumber: number) => void
   tableLayout?: TableProps['tableLayout']
@@ -24,6 +25,7 @@ export function PaginatedTable({
   itemRangeText,
   itemsPerPage,
   itemsPerPageOptions,
+  minWidth = '72rem',
   onItemsPerPageChange,
   onPageChange,
   tableLayout = 'fixed',
@@ -31,11 +33,22 @@ export function PaginatedTable({
 }: PaginatedTableProps) {
   return (
     <>
-      <TableWrapper>
-        <Table striped tableLayout={tableLayout}>
-          {children}
-        </Table>
-      </TableWrapper>
+      <div
+        aria-label="Scrollable table"
+        className="paginatedTableWrap"
+        tabIndex={0}
+      >
+        <div
+          className="paginatedTableInner"
+          style={minWidth ? { minWidth } : undefined}
+        >
+          <TableWrapper>
+            <Table striped tableLayout={tableLayout}>
+              {children}
+            </Table>
+          </TableWrapper>
+        </div>
+      </div>
       <PaginationButtons
         currentPage={currentPage}
         itemRangeText={itemRangeText}

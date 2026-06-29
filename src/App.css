@@ -52,9 +52,56 @@
   line-height: 1.4;
 }
 
-.loginMain {
+.loginMain,
+.publicMain {
   background: var(--agds-background-body);
   border-top: 8px solid #00698f;
+}
+
+.publicLayout {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.publicMenu {
+  background: #f5f5f5;
+  border: 1px solid var(--agds-border-muted);
+  border-radius: 8px;
+  display: grid;
+  overflow: hidden;
+}
+
+.publicMenuLink {
+  border-left: 4px solid transparent;
+  color: #00558c;
+  font-weight: 700;
+  padding: 0.875rem 1rem;
+  text-decoration: none;
+}
+
+.publicMenuLink:hover {
+  background: #e6f6fb;
+  color: #00344f;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.publicMenuLink:focus-visible {
+  outline: 3px solid var(--agds-foreground-focus);
+  outline-offset: -3px;
+}
+
+.publicMenuLink.active {
+  background: #fff;
+  border-left-color: #00698f;
+  color: #20262e;
+}
+
+.publicContent {
+  min-width: 0;
+  width: 100%;
 }
 
 .appMain {
@@ -242,8 +289,77 @@
   padding: 1.5rem;
 }
 
-.searchFilterPanel {
+.leftSearchFilterPanel,
+.topSearchFilterPanel {
   border-radius: 8px;
+}
+
+.topSearchFilterPanel {
+  display: grid;
+  gap: 1rem;
+}
+
+.searchFilterFields {
+  display: grid;
+  gap: 1rem;
+}
+
+.searchFilterActions {
+  align-items: center;
+}
+
+.topSearchFilterPanel .searchFilterFields {
+  align-items: end;
+  display: grid;
+  gap: 1rem;
+}
+
+.topSearchFilterPanel .searchFilterFields > * {
+  min-width: 0;
+}
+
+.publicSearchLayout {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.publicSearchLayout > *,
+.gardenServicesLayout > *,
+.providersLayout > *,
+.userManagementLayout > * {
+  min-width: 0;
+}
+
+.paginatedTableWrap {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.paginatedTableWrap:focus-visible {
+  outline: 3px solid var(--agds-foreground-focus);
+  outline-offset: 3px;
+}
+
+.paginatedTableInner {
+  width: 100%;
+}
+
+.paginatedTableInner table {
+  width: 100%;
+}
+
+.paginatedTableInner th,
+.paginatedTableInner td {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+.paginatedTableInner th button {
+  text-align: left;
+  white-space: nowrap;
 }
 
 .gardenServicesLayout {
@@ -387,6 +503,14 @@
 }
 
 @media (min-width: 768px) {
+  .publicLayout {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  }
+
+  .topSearchFilterPanel .searchFilterFields {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
   .loginLayout,
   .resetLayout {
     align-items: start;
@@ -411,7 +535,8 @@
 }
 
 @media (max-width: 767px) {
-  .loginMain {
+  .loginMain,
+  .publicMain {
     background: var(--agds-background-body);
   }
 

@@ -57,7 +57,7 @@ export function ForgotPassword() {
                 />
                 <Button type="submit">Send reset instructions</Button>
                 <Text as="p" fontSize="sm">
-                  <TextLink href="#">Back to sign in</TextLink>
+                  <TextLink href="#login">Back to sign in</TextLink>
                 </Text>
               </FormStack>
             </Box>

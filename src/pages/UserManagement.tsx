@@ -21,8 +21,8 @@ import {
 import { Text } from '@ag.ds-next/react/text'
 import { TextInput } from '@ag.ds-next/react/text-input'
 import { ConfirmActionModal } from '../components/ConfirmActionModal'
+import { LeftSearchFilter } from '../components/LeftSearchFilter'
 import { PaginatedTable } from '../components/PaginatedTable'
-import { SearchFilter } from '../components/SearchFilter'
 import {
   dummyUsers,
   getRoleLabel,
@@ -180,7 +180,7 @@ export function UserManagement() {
           </Box>
 
           <div className="userManagementLayout">
-            <SearchFilter onClear={clearFilters}>
+            <LeftSearchFilter onClear={clearFilters}>
               <TextInput
                 block
                 label="Search"
@@ -219,7 +219,7 @@ export function UserManagement() {
                 ]}
                 value={status}
               />
-            </SearchFilter>
+            </LeftSearchFilter>
 
             <Stack gap={1}>
               <Text as="p">

@@ -16,10 +16,11 @@ import {
 } from '../data/dummyUsers'
 
 type LoginProps = {
+  contained?: boolean
   onLogin: (user: UserProfile) => void
 }
 
-export function Login({ onLogin }: LoginProps) {
+export function Login({ contained = true, onLogin }: LoginProps) {
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
   const [loginError, setLoginError] = useState('')
@@ -38,9 +39,8 @@ export function Login({ onLogin }: LoginProps) {
     onLogin(matchedUser)
   }
 
-  return (
-    <Content>
-      <Box paddingY={3}>
+  const pageContent = (
+    <Box paddingY={contained ? 3 : 0}>
         <div className="loginLayout">
           <section className="loginIntro" aria-labelledby="login-heading">
             <Stack gap={2}>
@@ -139,7 +139,8 @@ export function Login({ onLogin }: LoginProps) {
             </Box>
           </section>
         </div>
-      </Box>
-    </Content>
+    </Box>
   )
+
+  return contained ? <Content>{pageContent}</Content> : pageContent
 }

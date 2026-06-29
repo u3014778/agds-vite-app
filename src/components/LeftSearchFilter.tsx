@@ -4,17 +4,17 @@ import { Button } from '@ag.ds-next/react/button'
 import { FormStack } from '@ag.ds-next/react/form-stack'
 import { Text } from '@ag.ds-next/react/text'
 
-type SearchFilterProps = {
+type LeftSearchFilterProps = {
   children: ReactNode
   onClear: () => void
   title?: string
 }
 
-export function SearchFilter({
+export function LeftSearchFilter({
   children,
   onClear,
   title = 'Search filters',
-}: SearchFilterProps) {
+}: LeftSearchFilterProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
   }
@@ -25,7 +25,7 @@ export function SearchFilter({
       background="shade"
       border
       borderColor="muted"
-      className="searchFilterPanel"
+      className="leftSearchFilterPanel"
       padding={1.5}
       onSubmit={handleSubmit}
     >
@@ -33,8 +33,13 @@ export function SearchFilter({
         <Text as="p" fontSize="md" fontWeight="bold">
           {title}
         </Text>
-        {children}
-        <Box display="flex" flexWrap="wrap" gap={1}>
+        <div className="searchFilterFields">{children}</div>
+        <Box
+          className="searchFilterActions"
+          display="flex"
+          flexWrap="wrap"
+          gap={1}
+        >
           <Button type="submit">Search</Button>
           <Button type="button" variant="secondary" onClick={onClear}>
             Clear filters

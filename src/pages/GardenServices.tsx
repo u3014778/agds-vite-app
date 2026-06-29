@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Box } from '@ag.ds-next/react/box'
 import { Content } from '@ag.ds-next/react/content'
-import { H1, H2 } from '@ag.ds-next/react/heading'
+import { H1 } from '@ag.ds-next/react/heading'
 import { Prose } from '@ag.ds-next/react/prose'
 import {
   generatePaginationRangeText,
@@ -11,7 +11,6 @@ import { Stack } from '@ag.ds-next/react/stack'
 import { StatusBadge } from '@ag.ds-next/react/status-badge'
 import {
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeaderSortable,
@@ -19,8 +18,8 @@ import {
 } from '@ag.ds-next/react/table'
 import { Text } from '@ag.ds-next/react/text'
 import { TextInput } from '@ag.ds-next/react/text-input'
+import { LeftSearchFilter } from '../components/LeftSearchFilter'
 import { PaginatedTable } from '../components/PaginatedTable'
-import { SearchFilter } from '../components/SearchFilter'
 import {
   type GardenService,
   gardenServices,
@@ -88,7 +87,11 @@ function compareGardenServices(
   return first[sortKey].localeCompare(second[sortKey])
 }
 
-export function GardenServices() {
+type GardenServicesProps = {
+  contained?: boolean
+}
+
+export function GardenServices({ contained = true }: GardenServicesProps) {
   const [keyword, setKeyword] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [itemsPerPage, setItemsPerPage] = useState(10)
@@ -188,19 +191,15 @@ export function GardenServices() {
     return sortKey === nextSortKey ? sortDirection : undefined
   }
 
-  return (
-    <Content>
-      <Box paddingY={3}>
+  const pageContent = (
+    <Box paddingY={contained ? 3 : 0}>
         <Stack gap={2}>
           <Prose>
             <H1>Garden services</H1>
-            <Text as="p" fontSize="md">
-              Search available garden services and review provider details.
-            </Text>
           </Prose>
 
           <div className="gardenServicesLayout">
-            <SearchFilter onClear={clearFilters}>
+            <LeftSearchFilter onClear={clearFilters}>
               <TextInput
                 block
                 label="Search"
@@ -236,10 +235,9 @@ export function GardenServices() {
                 ]}
                 value={status}
               />
-            </SearchFilter>
+            </LeftSearchFilter>
 
             <Stack gap={1}>
-              <H2>Search results</H2>
               <Text as="p">
                 Showing {sortedServices.length} services.
               </Text>
@@ -252,7 +250,6 @@ export function GardenServices() {
                 onPageChange={setCurrentPage}
                 onItemsPerPageChange={handleItemsPerPageChange}
               >
-                <TableCaption>Garden service search results</TableCaption>
                 <TableHead>
                   <TableRow>
                     <TableHeaderSortable
@@ -327,7 +324,8 @@ export function GardenServices() {
             </Stack>
           </div>
         </Stack>
-      </Box>
-    </Content>
+    </Box>
   )
+
+  return contained ? <Content>{pageContent}</Content> : pageContent
 }

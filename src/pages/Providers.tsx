@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Box } from '@ag.ds-next/react/box'
 import { Card, CardInner } from '@ag.ds-next/react/card'
 import { Content } from '@ag.ds-next/react/content'
-import { H1, H2, H3 } from '@ag.ds-next/react/heading'
+import { H1, H3 } from '@ag.ds-next/react/heading'
 import {
   generatePaginationRangeText,
 } from '@ag.ds-next/react/pagination'
@@ -13,8 +13,8 @@ import { StatusBadge } from '@ag.ds-next/react/status-badge'
 import { Text } from '@ag.ds-next/react/text'
 import { TextInput } from '@ag.ds-next/react/text-input'
 import { TextLink } from '@ag.ds-next/react/text-link'
+import { LeftSearchFilter } from '../components/LeftSearchFilter'
 import { PaginatedCards } from '../components/PaginatedCards'
-import { SearchFilter } from '../components/SearchFilter'
 import {
   getProviderStatusTone,
   providers,
@@ -37,7 +37,11 @@ function providerMatchesKeyword(provider: Provider, keyword: string) {
   return searchText.includes(keyword.trim().toLowerCase())
 }
 
-export function Providers() {
+type ProvidersProps = {
+  contained?: boolean
+}
+
+export function Providers({ contained = true }: ProvidersProps) {
   const [currentPage, setCurrentPage] = useState(1)
   const [itemsPerPage, setItemsPerPage] = useState(5)
   const [keyword, setKeyword] = useState('')
@@ -115,19 +119,15 @@ export function Providers() {
     setCurrentPage(1)
   }
 
-  return (
-    <Content>
-      <Box paddingY={3}>
+  const pageContent = (
+    <Box paddingY={contained ? 3 : 0}>
         <Stack gap={2}>
           <Prose>
             <H1>Providers</H1>
-            <Text as="p" fontSize="md">
-              Search provider records and review service coverage.
-            </Text>
           </Prose>
 
           <div className="providersLayout">
-            <SearchFilter onClear={clearFilters}>
+            <LeftSearchFilter onClear={clearFilters}>
               <TextInput
                 block
                 label="Search"
@@ -176,11 +176,10 @@ export function Providers() {
                 ]}
                 value={status}
               />
-            </SearchFilter>
+            </LeftSearchFilter>
 
             <Stack gap={1.5}>
               <div className="providerResultsHeader">
-                <H2>Search results</H2>
                 <Text as="p">
                   Showing {filteredProviders.length} providers.
                 </Text>
@@ -239,7 +238,8 @@ export function Providers() {
             </Stack>
           </div>
         </Stack>
-      </Box>
-    </Content>
+    </Box>
   )
+
+  return contained ? <Content>{pageContent}</Content> : pageContent
 }
